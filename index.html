@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mic tester</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="title">Mic<br>Tester</div>
+    </header>
+<main>
+  <div class="panel-left">
+    <div class="panel-label">Waveform input</div>
+    <div class="wave-area" id="waveArea">
+      <div class="wave-idle" id="idleViz">
+        <div class="idle-tick"></div><div class="idle-tick"></div>
+        <div class="idle-tick"></div><div class="idle-tick"></div>
+        <div class="idle-tick"></div><div class="idle-tick"></div>
+        <div class="idle-tick"></div><div class="idle-tick"></div>
+        <div class="idle-tick"></div><div class="idle-tick"></div>
+        <div class="idle-tick"></div><div class="idle-tick"></div>
+        <div class="idle-tick"></div><div class="idle-tick"></div>
+        <div class="idle-tick"></div><div class="idle-tick"></div>
+        <div class="idle-tick"></div><div class="idle-tick"></div>
+        <div class="idle-tick"></div><div class="idle-tick"></div>
+        <div class="idle-tick"></div><div class="idle-tick"></div>
+        <div class="idle-tick"></div><div class="idle-tick"></div>
+      </div>
+      <canvas id="waveCanvas"></canvas>
+      <div class="clip-tag" id="clipTag">CLIP</div>
+    </div>
+    <div class="meter-section">
+      <div class="meter-header">
+        <span class="meter-key">Input level</span>
+        <span class="meter-db" id="dbReadout">&mdash; dBFS</span>
+      </div>
+      <div class="meter-track">
+        <div class="meter-fill" id="meterFill"></div>
+      </div>
+      <div class="meter-ticks">
+        <span>-60</span><span>-48</span><span>-36</span><span>-24</span><span>-12</span><span>0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-right">
+    <div class="panel-label">Device</div>
+    <div class="device-block">
+      <div class="device-name empty" id="deviceName">No mic active</div>
+    </div>
+
+    <div class="panel-label">Status</div>
+    <div class="status-block">
+      <div class="status-dot" id="statusDot"></div>
+      <span class="status-word" id="statusWord">Standby</span>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-cell">
+        <div class="stat-num" id="statPeak">--</div>
+        <div class="stat-lbl">Peak dB</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num" id="statDuration">0</div>
+        <div class="stat-lbl">Seconds</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num" id="statRate">--</div>
+        <div class="stat-lbl">kHz rate</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num" id="statClips">0</div>
+        <div class="stat-lbl">Clips</div>
+      </div>
+    </div>
+  </div>
+</main>   
+<footer>
+    <div class="footer-note">
+        Audio processed locally<br>Nothing recorded or sent privacy friendly
+    </div>
+    <button class="btn" id="mainBtn">&#8594 Start test</button>
+</footer>
+</body>
+</html>
